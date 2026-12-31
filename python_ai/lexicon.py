@@ -39,6 +39,14 @@ CRISIS_KEYWORDS = [
     "khud ko khatam", "marna chahta", "marna chahti", "jeena nahi chahta",
     "jeena nahi chahti", "mar jaana chahta", "mar jana chahta", "atmahatya",
     "nijeke shesh", "morte chai", "ar bachte chai na",
+    "suicidal", "killing myself", "harm myself", "harming myself", "hurting myself",
+    "cut myself", "cutting myself", "end it all", "ending my life", "take my life",
+    "taking my life", "wish i was dead", "wish i were dead", "want to be dead", "don't want to live",
+    "dont want to live", "do not want to live", "want to live anymore", "want to be alive", "better without me",
+    "better off without me",
+    "mujhe marna hai", "mar jaana hai", "mar jana hai", "jeene ka mann nahi", "jeene ka man nahi",
+    "jeena nahi hai", "jina nahi chahta", "jina nahi chahti", "more jete chai", "morte ichche",
+    "morte icche", "bachte chai na", "banchte chai na",
 ]
 
 TOPIC_KEYWORDS = {

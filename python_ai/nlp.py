@@ -46,7 +46,8 @@ def detect_language(text: str) -> str:
 
 
 def detect_crisis(text: str) -> bool:
-    lowered = text.lower()
+    # Phone keyboards type a curly apostrophe, so turn it into a plain one first.
+    lowered = text.lower().replace("\u2019", "'").replace("\u2018", "'")
     return any(phrase in lowered for phrase in CRISIS_KEYWORDS)
 
 

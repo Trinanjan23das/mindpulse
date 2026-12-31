@@ -41,6 +41,8 @@ Every message is checked for signs of crisis first. If a message is flagged, the
 - `database/`: tables and sample data
 - `python_ai/`: text analysis service
 - `docs/screenshots/`: pictures of the app
+- [`report/`](report/MindPulse_Report.pdf): project report (PDF)
+- [`slides/`](slides/MindPulse_Slides.pptx): presentation
 
 ## How to run
 1. Install XAMPP and start Apache and MySQL
