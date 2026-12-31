@@ -5,12 +5,14 @@ redirect_if_logged_in();
 /**
  * Forgot Password — request step.
  *
- * NOTE: This project doesn't have a live SMTP mail server wired up (see
- * README "Known limitations"), so instead of emailing the reset link, we
- * show it directly on screen in a clearly-labelled "demo mode" box. The
- * underlying token/expiry mechanism is the same as a real email-based flow
- * — only the delivery channel is swapped out for the classroom demo.
+ * NOTE: This project doesn't send emails yet (see README "Limitations").
+ * When it runs on your own computer, the reset link is shown on screen in a
+ * "demo mode" box. On a public website the link is never created or shown,
+ * because anyone could type someone else's email and take over the account.
  */
+$isLocalDemo = env('APP_ENV', 'production') === 'local'
+    && in_array($_SERVER['REMOTE_ADDR'] ?? '', ['127.0.0.1', '::1'], true)
+    && in_array(strtolower(preg_replace('/:\d+$/', '', $_SERVER['HTTP_HOST'] ?? '')), ['localhost', '127.0.0.1', '[::1]'], true);
 
 $errors = [];
 $resetLink = null;
@@ -25,7 +27,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
             $errors[] = 'Please enter a valid email address.';
-        } else {
+        } elseif ($isLocalDemo) {
             $db = mindpulse_db();
             $stmt = $db->prepare('SELECT id, full_name FROM users WHERE email = ?');
             $stmt->bind_param('s', $email);
@@ -74,6 +76,8 @@ require __DIR__ . '/includes/header.php';
           <a href="<?= htmlspecialchars($resetLink) ?>"><?= htmlspecialchars($resetLink) ?></a>
         </div>
         <p style="color:var(--mp-muted);font-size:0.85rem;">This link expires in 30 minutes and can only be used once.</p>
+      <?php elseif (!$isLocalDemo): ?>
+        <div class="mp-alert info">Password reset by email isn't available on this website yet. Please contact the MindPulse team.</div>
       <?php else: ?>
         <div class="mp-alert success">If an account exists for that email, a reset link has been generated.</div>
       <?php endif; ?>

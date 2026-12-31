@@ -12,7 +12,7 @@ A mental health self-check and support web app. The idea is "a friend, not a cou
 - Session booking that prevents double booking
 
 ## Safety
-Messages are checked for signs of crisis first. If a message is flagged, it does not go to the AI model. The user gets a fixed reply with the Tele-MANAS helpline.
+Every message is checked for signs of crisis first. If a message is flagged, the user gets a fixed reply with the Tele-MANAS helpline instead of an AI-written one. If the optional LLM is on, recent chat history, including flagged messages, is sent to the LLM provider with the user's next message.
 
 ## Built with
 | Part | Technology |
@@ -43,6 +43,7 @@ Hashed passwords, prepared statements and CSRF tokens.
 ## Limitations
 - Not tested with real users or reviewed by a mental health professional
 - Crisis detection uses word patterns, so it can miss messages
+- The app does not send emails, so password reset only works when running locally
 
 ## Team
 Team Lumen: Trinanjan Das and Swastika Das, B.Tech IT, IEM Kolkata. AI assistants were used for coding help.
