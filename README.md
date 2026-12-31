@@ -11,6 +11,19 @@ A mental health self-check and support web app. The idea is "a friend, not a cou
 - Progress tracking and session history
 - Session booking that prevents double booking
 
+## Screenshots
+Taken with a made-up account. The professionals shown are sample data, not real people.
+
+| Dashboard | AI chat |
+|---|---|
+| ![Dashboard](docs/screenshots/dashboard.png) | ![AI chat](docs/screenshots/chat.png) |
+
+| Self-check result | Progress |
+|---|---|
+| ![Self-check result](docs/screenshots/self_check_result.png) | ![Progress](docs/screenshots/progress.png) |
+
+![Professional support](docs/screenshots/support.png)
+
 ## Safety
 Every message is checked for signs of crisis first. If a message is flagged, the user gets a fixed reply with the Tele-MANAS helpline instead of an AI-written one. If the optional LLM is on, recent chat history, including flagged messages, is sent to the LLM provider with the user's next message.
 
@@ -27,6 +40,7 @@ Every message is checked for signs of crisis first. If a message is flagged, the
 - `public/`: website pages
 - `database/`: tables and sample data
 - `python_ai/`: text analysis service
+- `docs/screenshots/`: pictures of the app
 
 ## How to run
 1. Install XAMPP and start Apache and MySQL
