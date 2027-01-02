@@ -66,4 +66,5 @@ Team Lumen: Trinanjan Das and Swastika Das, B.Tech IT, IEM Kolkata. AI assistant
 
 ### Team Contributions
 Swastika Das: project idea and topic selection, research, workflow, DFD and UML diagrams, choice of the Incremental SDLC model, and planning the web app's features, including the chatbot, self-checks by age group, counsellor list, Tele-MANAS helpline and later improvements.
+
 Trinanjan Das: web app development in PHP, MySQL and Python, chatbot and LLM setup, testing, and the GitHub repository.
